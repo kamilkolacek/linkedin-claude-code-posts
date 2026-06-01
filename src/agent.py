@@ -43,11 +43,23 @@ def _output_dir(slug: str) -> Path:
               help="Reset used-command state and exit.")
 @click.option("--list", "list_commands", is_flag=True,
               help="List all commands with their rank and used status, then exit.")
-def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool, list_commands: bool) -> None:
+@click.option("--stats", is_flag=True,
+              help="Show run history and exit.")
+def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool, list_commands: bool, stats: bool) -> None:
     """Generate a LinkedIn post + terminal screenshot for a Claude Code command."""
     if reset:
         state.reset()
         console.print("[green]State reset.[/] All commands available again.")
+        return
+
+    if stats:
+        data = state.load()
+        runs = data.get("runs", [])
+        used = data.get("used_commands", [])
+        console.print(f"[bold]Total runs:[/] {len(runs)}")
+        console.print(f"[bold]Commands used:[/] {len(used)}/{len(cmd_registry.COMMANDS)}")
+        if runs:
+            console.print(f"[bold]Last run:[/] {runs[-1]['date']}  ({runs[-1]['command_slug']})")
         return
 
     if list_commands:
