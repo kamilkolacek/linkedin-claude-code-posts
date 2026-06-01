@@ -8,6 +8,8 @@ from pathlib import Path
 import click
 from dotenv import load_dotenv
 from rich.console import Console
+
+from . import __version__
 from rich.panel import Panel
 from rich.text import Text
 
@@ -30,6 +32,7 @@ def _output_dir(slug: str) -> Path:
 
 
 @click.command()
+@click.version_option(version=__version__, prog_name="generate-post")
 @click.option("--model", default="sonnet", type=click.Choice(["sonnet", "opus"]),
               show_default=True, help="Model to use: sonnet=Sonnet 4.6, opus=Opus 4.8")
 @click.option("--command", "command_slug", default=None,
