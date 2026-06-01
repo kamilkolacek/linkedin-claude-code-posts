@@ -1,0 +1,13 @@
+You are 70% into your context window. Claude is about to forget the beginning of your session.
+
+Type /compact.
+
+That single command compresses your entire conversation history into a tight summary, dropping it back to under 10% context usage. You keep the full working memory of what you were building. You do not lose your train of thought. You do not restart.
+
+Most developers hit the wall mid-task and either push through with a degraded response or kill the session and re-explain everything from scratch. Both are expensive in time and tokens. /compact is the third option nobody tells you about.
+
+The real value is not just the token savings. It is that Claude retains the structural understanding of what you were doing without carrying the verbose back-and-forth that filled up the window. Summaries beat transcripts.
+
+Run /compact whenever your session gets heavy. Pair it with /cost to see the before-and-after usage drop in real time. On long refactoring sessions with claude-sonnet-4-6, a single /compact can extend your effective working time by 3x.
+
+Try it on your next long session. The context window is not a fixed limit. It is a resource you can manage.

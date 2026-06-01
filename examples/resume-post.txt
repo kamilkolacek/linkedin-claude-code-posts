@@ -1,0 +1,11 @@
+You closed the terminal. Your two-hour refactoring session is gone.
+
+Except it is not.
+
+claude --resume brings back your most recent session exactly as you left it. The context, the task state, the conversation history. No re-explaining the codebase. No copy-pasting the error you were chasing. You open the terminal, run one command, and you are back inside the problem.
+
+Every developer has lost 20 minutes to this. You close a tab by accident. Your laptop sleeps. You switch machines. The old approach was to start over. --resume removes that entire category of interruption.
+
+Pair it with --continue if you want to skip the resume prompt and jump straight into the last message thread. The difference: --resume lets you see what you were doing and choose your next move. --continue just picks up the thread immediately.
+
+If you are doing any serious engineering work in Claude Code, --resume is not a nice-to-have. It is the difference between sessions that compound and sessions that reset. The context you build over a long session with claude-sonnet-4-6 is genuinely valuable. Stop throwing it away.
