@@ -15,7 +15,7 @@ IMG_W, IMG_H = 1200, 675
 CHROME_H = 44          # title bar height
 PADDING = 36           # inner text padding
 LINE_H = 26            # pixels per text line
-FONT_SIZE = 18
+FONT_SIZE = 20
 TITLE_FONT_SIZE = 13
 
 # --- Colors (VS Code Dark+ inspired) ---
@@ -94,8 +94,8 @@ def render(terminal_demo: str, output_path: Path, command_name: str) -> None:
         cy = CHROME_H // 2
         draw.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=color)
 
-    # Title text
-    title_text = f"Claude Code  —  {command_name}"
+    # Title text (unicode bullet separator avoids em-dash rendering issues)
+    title_text = f"Claude Code  ·  {command_name}"
     draw.text((IMG_W // 2, CHROME_H // 2), title_text, font=title_font,
               fill=TEXT_TITLE, anchor="mm")
 
