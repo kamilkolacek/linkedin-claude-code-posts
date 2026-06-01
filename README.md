@@ -47,3 +47,19 @@ Output is saved to `posts/YYYY-MM-DD-<slug>/`:
 - `--model opus` upgrades to `claude-opus-4-8` for deeper, higher-quality posts
 
 Prompt caching is enabled on the system prompt, so repeated runs cost significantly less.
+
+## Scripts
+
+```bash
+# Re-render all 20 example screenshots
+python scripts/batch_render.py
+
+# Quick visual preview of any command's terminal image
+python scripts/preview_image.py compact
+python scripts/preview_image.py hooks
+```
+
+## Example output
+
+Posts are saved to `posts/YYYY-MM-DD-<slug>/post.txt` alongside `screenshot.png`.
+Example posts and pre-rendered screenshots for all 20 commands are in `examples/`.
