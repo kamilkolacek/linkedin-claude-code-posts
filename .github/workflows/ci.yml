@@ -61,3 +61,13 @@ jobs:
           assert any('220' in w for w in warnings)
           print('Formatter OK. Warnings:', warnings)
           "
+
+      - name: Verify example posts are within word limit
+        run: |
+          python -c "
+          from pathlib import Path
+          for f in Path('examples').glob('*.txt'):
+              words = len(f.read_text().split())
+              assert words <= 220, f'{f.name}: {words} words (max 220)'
+              print(f'{f.name}: {words} words OK')
+          "
