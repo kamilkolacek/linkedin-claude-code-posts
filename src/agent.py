@@ -38,11 +38,30 @@ def _output_dir(slug: str) -> Path:
               help="Print the post without saving files or updating state.")
 @click.option("--reset", is_flag=True,
               help="Reset used-command state and exit.")
-def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool) -> None:
+@click.option("--list", "list_commands", is_flag=True,
+              help="List all commands with their rank and used status, then exit.")
+def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool, list_commands: bool) -> None:
     """Generate a LinkedIn post + terminal screenshot for a Claude Code command."""
     if reset:
         state.reset()
         console.print("[green]State reset.[/] All commands available again.")
+        return
+
+    if list_commands:
+        used = state.get_used_slugs()
+        from rich.table import Table
+        table = Table(title="Claude Code Commands")
+        table.add_column("Rank", style="dim")
+        table.add_column("Slug")
+        table.add_column("Name")
+        table.add_column("Category")
+        table.add_column("Used", style="dim")
+        for c in sorted(cmd_registry.COMMANDS, key=lambda x: x.rank):
+            table.add_row(
+                str(c.rank), c.slug, c.name, c.category,
+                "[green]yes[/]" if c.slug in used else "[dim]no[/]"
+            )
+        console.print(table)
         return
 
     _require_api_key()
@@ -88,9 +107,10 @@ def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool) -> Non
     state.record_run(command.slug, str(post_path), str(image_path))
 
     console.print(Panel(Text(post_text), title=f"[bold]{command.name}[/]", border_style="green"))
+    word_count = len(post_text.split())
     console.print(f"[green]Saved:[/]  {post_path}")
     console.print(f"[green]Image:[/]  {image_path}")
-    console.print(f"[dim]{len(used) + 1}/{len(cmd_registry.COMMANDS)} commands used[/]")
+    console.print(f"[dim]Words: {word_count}/220  |  {len(used) + 1}/{len(cmd_registry.COMMANDS)} commands used[/]")
 
 
 if __name__ == "__main__":
