@@ -9,6 +9,8 @@ build/
 *.egg-info/
 .DS_Store
 state.json
-posts/
+posts/**/*.txt
+posts/**/*.png
+posts/**/*.jpg
 *.png
 *.jpg
