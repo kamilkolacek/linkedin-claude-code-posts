@@ -105,15 +105,15 @@ def render(terminal_demo: str, output_path: Path, command_name: str) -> None:
     # Subtle sidebar strip (Claude Code left panel feel)
     draw.rectangle([4, CHROME_H, 56, IMG_H], fill=BG_SIDEBAR)
 
+    # Parse lines before gutter and text rendering
+    lines = terminal_demo.strip().split("\n")
+    max_lines = (IMG_H - CHROME_H - PADDING * 2) // LINE_H
+
     # Line number gutter hints (visual texture)
     gutter_font = _load_font(FONT_SIZE - 6)
     for i, _ in enumerate(lines[:max_lines]):
         line_y = CHROME_H + PADDING + i * LINE_H + 3
         draw.text((30, line_y), str(i + 1), font=gutter_font, fill="#3E3E3E", anchor="mm")
-
-    # Render terminal lines
-    lines = terminal_demo.strip().split("\n")
-    max_lines = (IMG_H - CHROME_H - PADDING * 2) // LINE_H
 
     text_x = 72
     y = CHROME_H + PADDING

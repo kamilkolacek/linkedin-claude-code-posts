@@ -12,5 +12,3 @@ state.json
 posts/**/*.txt
 posts/**/*.png
 posts/**/*.jpg
-*.png
-*.jpg
