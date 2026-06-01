@@ -83,7 +83,11 @@ def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool, list_c
     console.print(f"[dim]Command:[/] [bold]{command.name}[/] (rank {command.rank}, category: {command.category})")
     console.print("[dim]Generating post...[/]")
 
-    post_text, terminal_demo = post_generator.generate(command, model=model_id)
+    try:
+        post_text, terminal_demo = post_generator.generate(command, model=model_id)
+    except post_generator.GenerationError as e:
+        console.print(f"[bold red]Generation failed:[/] {e}")
+        sys.exit(1)
 
     post_text, warnings = formatter.validate_and_clean(post_text)
     for w in warnings:

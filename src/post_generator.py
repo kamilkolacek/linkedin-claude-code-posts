@@ -15,6 +15,10 @@ MODEL_SONNET = "claude-sonnet-4-6"
 MODEL_OPUS = "claude-opus-4-8"
 
 
+class GenerationError(Exception):
+    pass
+
+
 def generate(command: Command, model: str = MODEL_SONNET) -> tuple[str, str]:
     """Return (post_text, terminal_demo) for the given command."""
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
@@ -46,12 +50,21 @@ def generate(command: Command, model: str = MODEL_SONNET) -> tuple[str, str]:
     )
 
     raw = response.content[0].text.strip()
-    data = _parse_response(raw)
+    try:
+        data = _parse_response(raw)
+    except (json.JSONDecodeError, KeyError) as e:
+        raise GenerationError(
+            f"Model returned malformed JSON. Raw response:\n{raw[:500]}"
+        ) from e
     return data["post"], data["terminal_demo"]
 
 
 def _parse_response(raw: str) -> dict:
     if raw.startswith("```"):
         lines = raw.split("\n")
-        raw = "\n".join(lines[1:-1] if lines[-1] == "```" else lines[1:])
-    return json.loads(raw)
+        inner = lines[1:-1] if lines[-1].strip() == "```" else lines[1:]
+        raw = "\n".join(inner)
+    data = json.loads(raw)
+    if "post" not in data or "terminal_demo" not in data:
+        raise KeyError(f"Missing required keys. Got: {list(data.keys())}")
+    return data
