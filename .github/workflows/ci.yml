@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check imports resolve
+        run: python -c "from src.commands import COMMANDS, get_next_command; from src.formatter import validate_and_clean; from src.state import load; print(f'OK: {len(COMMANDS)} commands registered')"
+
+      - name: Validate all commands have required fields
+        run: |
+          python -c "
+          from src.commands import COMMANDS
+          for c in COMMANDS:
+              assert c.slug, f'Missing slug: {c}'
+              assert c.name, f'Missing name: {c.slug}'
+              assert c.invocation, f'Missing invocation: {c.slug}'
+              assert c.example_output, f'Missing example_output: {c.slug}'
+              assert c.linkedin_hook, f'Missing hook: {c.slug}'
+          print(f'All {len(COMMANDS)} commands valid.')
+          "
+
+      - name: Test image renderer (headless Pillow)
+        run: |
+          python -c "
+          from src.image_renderer import render
+          from pathlib import Path
+          render('$ claude --resume\nResuming session...\nDone.', Path('/tmp/test.png'), '--resume')
+          from PIL import Image
+          img = Image.open('/tmp/test.png')
+          assert img.size == (1200, 675), f'Wrong size: {img.size}'
+          print('Image renderer OK:', img.size)
+          "
+
+      - name: Test formatter
+        run: |
+          python -c "
+          from src.formatter import validate_and_clean
+          post, warnings = validate_and_clean('Hello — world #test game changer ' + 'word ' * 230)
+          assert '—' not in post
+          assert '#' not in post
+          assert len(post.split()) <= 220
+          assert any('em-dash' in w for w in warnings)
+          assert any('hashtag' in w for w in warnings)
+          assert any('220' in w for w in warnings)
+          print('Formatter OK. Warnings:', warnings)
+          "
