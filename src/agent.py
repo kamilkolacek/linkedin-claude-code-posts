@@ -12,7 +12,7 @@ from rich.panel import Panel
 from rich.text import Text
 
 from . import commands as cmd_registry
-from . import image_renderer, post_generator, state
+from . import formatter, image_renderer, post_generator, state
 
 load_dotenv()
 console = Console()
@@ -65,6 +65,10 @@ def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool) -> Non
     console.print("[dim]Generating post...[/]")
 
     post_text, terminal_demo = post_generator.generate(command, model=model_id)
+
+    post_text, warnings = formatter.validate_and_clean(post_text)
+    for w in warnings:
+        console.print(f"[yellow]Warning:[/] {w}")
 
     out_dir = _output_dir(command.slug)
     post_path = out_dir / "post.txt"
