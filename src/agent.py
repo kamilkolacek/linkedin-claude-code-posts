@@ -8,6 +8,7 @@ from pathlib import Path
 import click
 from dotenv import load_dotenv
 from rich.console import Console
+from typing import Optional
 
 from . import __version__
 from rich.panel import Panel
@@ -45,7 +46,7 @@ def _output_dir(slug: str) -> Path:
               help="List all commands with their rank and used status, then exit.")
 @click.option("--stats", is_flag=True,
               help="Show run history and exit.")
-def cli(model: str, command_slug: str | None, dry_run: bool, reset: bool, list_commands: bool, stats: bool) -> None:
+def cli(model: str, command_slug: Optional[str], dry_run: bool, reset: bool, list_commands: bool, stats: bool) -> None:
     """Generate a LinkedIn post + terminal screenshot for a Claude Code command."""
     if reset:
         state.reset()
