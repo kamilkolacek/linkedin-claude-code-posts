@@ -7,7 +7,7 @@ Each run selects the next highest-ranked, previously unused command, writes a pu
 ## Setup
 
 ```bash
-git clone https://github.com/t4hdqm4ckx-cell/linkedin-claude-code-posts
+git clone https://github.com/kamilkolacek/linkedin-claude-code-posts
 cd linkedin-claude-code-posts
 pip install -r requirements.txt
 cp .env.example .env
