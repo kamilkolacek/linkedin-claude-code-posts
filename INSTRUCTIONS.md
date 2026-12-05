@@ -20,7 +20,7 @@ python -m src.agent --dry-run   # preview without saving
 python -m src.agent             # generate the next post
 ```
 
-Options: `--model opus`, `--command <slug>`, `--list`, `--stats`, `--reset`. Posts and screenshots are saved under `posts/`.
+Options: `--model opus`, `--command <slug>`, `--list`, `--stats`, `--reset`. Output location is set in `src/agent.py` (see `README.md`).
 
 
 Never commit `.env`. It is git-ignored.
